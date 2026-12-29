@@ -1,0 +1,7 @@
+LifecycleTest:testBatchInvalidIsAtomic() (gas: 457915)
+LifecycleTest:testBatchLifecycle() (gas: 687097)
+LifecycleTest:testBindingAndMissing() (gas: 59326)
+LifecycleTest:testExpirationBoundary() (gas: 291538)
+LifecycleTest:testLifecycle() (gas: 585317)
+LifecycleTest:testUnauthorizedAndPaused() (gas: 548009)
+LifecycleTest:testWrongSchemaAndDirectCallback() (gas: 374186)
