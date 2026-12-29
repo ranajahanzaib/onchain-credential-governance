@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  keccak: true
+  secp256k1: true
+minimumReleaseAgeExclude:
+  - "@hookform/resolvers@7.0.24"
+overrides:
+  "@ethereum-attestation-service/eas-contracts>hardhat": "-"
+  "ethers>ws": "8.23.1"
+  "@metamask/utils>uuid": "11.1.1"
+  "solc>tmp": "0.2.7"

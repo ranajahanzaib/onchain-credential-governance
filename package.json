@@ -1,0 +1,39 @@
+{
+  "name": "credence",
+  "private": true,
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "typecheck": "pnpm --filter web typecheck",
+    "test": "vitest run",
+    "lint": "eslint apps/web packages/credential-sdk/src packages/chain-indexer/src",
+    "contracts:build": "cd contracts && forge build",
+    "contracts:test": "cd contracts && forge test",
+    "chain:start": "anvil --chain-id 31337",
+    "test:e2e": "playwright test",
+    "chain:seed": "node scripts/local.mjs",
+    "dev:local": "pnpm dev",
+    "abis:generate": "node scripts/generate-abis.mjs",
+    "contracts:gas": "cd contracts && forge test --gas-report",
+    "deploy:verify": "node scripts/verify-deployments.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "contracts:test:fork": "cd contracts && forge test --match-contract ForkTest -vv",
+    "contracts:slither": "python3 scripts/slither.py"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2",
+    "typescript": "5.9.3",
+    "solc": "0.8.39",
+    "@ethereum-attestation-service/eas-contracts": "1.9.0",
+    "@openzeppelin/contracts": "5.6.1",
+    "solc-eas": "npm:solc@0.8.29",
+    "viem": "2.58.14",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1",
+    "prettier": "3.10.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.5.3",
+    "jsdom": "31.3.0"
+  }
+}
