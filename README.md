@@ -18,7 +18,7 @@ These views use local development accounts and attestations. [The integration gu
 
 ## Get started
 
-Install Node.js 22, pnpm 12.3.4 and [Foundry 1.11.0](https://github.com/foundry-rs/foundry/releases/tag/v1.11.0). Then run
+Install Node.js 22, pnpm 12.10.0 and [Foundry 1.11.0](https://github.com/foundry-rs/foundry/releases/tag/v1.11.0). Then run
 
 ```bash
 pnpm install

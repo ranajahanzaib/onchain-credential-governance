@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install -g pnpm@12.3.4
+      - run: npm install -g pnpm@12.10.0
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.11.0
@@ -40,10 +40,11 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.11.0
-      - run: npm install -g pnpm@12.3.4
+      - run: npm install -g pnpm@12.10.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm contracts:build
       - run: pip install slither-analyzer==0.11.6
+      - run: solc-select install 0.8.39 && solc-select use 0.8.39
       - run: pnpm contracts:slither
   fork-tests:
     runs-on: ubuntu-latest
@@ -58,7 +59,7 @@ jobs:
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.11.0
-      - run: npm install -g pnpm@12.3.4
+      - run: npm install -g pnpm@12.10.0
       - run: pnpm install --frozen-lockfile
       - if: env.BASE_SEPOLIA_RPC != '' || env.OP_SEPOLIA_RPC != ''
         run: pnpm contracts:test:fork

@@ -4,7 +4,7 @@ Bug reports, feature proposals, documentation improvements and code contribution
 
 ## Development
 
-Install Node.js 22, pnpm 12.3.4 and Foundry 1.11.0. From the repository root, run
+Install Node.js 22, pnpm 12.10.0 and Foundry 1.11.0. From the repository root, run
 
 ```bash
 pnpm install

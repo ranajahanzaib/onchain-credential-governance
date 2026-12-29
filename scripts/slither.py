@@ -6,7 +6,13 @@ import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
-solc = os.environ.get("SOLC_0839", str(Path.home() / ".svm/0.8.39/solc-0.8.39"))
+solc = (
+    os.environ.get("SOLC_0839")
+    or shutil.which("solc")
+    or str(Path.home() / ".svm/0.8.39/solc-0.8.39")
+)
+if not Path(solc).is_file():
+    raise SystemExit("Solidity 0.8.39 is required; install it with solc-select or set SOLC_0839")
 version = subprocess.check_output([solc, "--version"], text=True)
 if "0.8.39" not in version:
     raise SystemExit("Solidity 0.8.39 is required")
