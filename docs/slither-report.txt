@@ -1,0 +1,16 @@
+Credence static analysis
+Slither 0.11.6, Solidity 0.8.39
+
+The resolver analysis reported two block-timestamp findings in onAttest
+and getCredentialDetails. Lifetime enforcement and expiration use the
+chain timestamp. Validators can influence timestamps within protocol
+constraints.
+
+No high-impact finding was reported. This analysis does not replace a
+professional security audit.
+
+Reproduce with:
+  pnpm contracts:slither
+
+The analysis requires Slither and Solidity 0.8.39. Set SOLC_0839 to the
+compiler binary if it is outside the Foundry compiler cache.

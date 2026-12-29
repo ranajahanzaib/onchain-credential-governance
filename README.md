@@ -1,55 +1,108 @@
-# Project Title
+# Credence
 
-[![GitHub license](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](./CONTRIBUTING.md)
+Credence is an EAS-native credential lifecycle resolver and dashboard. Issuers create revocable, expiring attestations directly through EAS. The resolver enforces issuance policy and reads EAS records for verification.
 
-One-line description of what this project does and who it's for.
+![Credential overview](docs/screenshots/overview.png)
 
-## Features
+The overview shows a local Anvil deployment populated with 150 attestations.
 
-- Feature one
-- Feature two
-- Feature three
+## Showcase
 
-## Getting Started
+| Workflow                                               | View                                                            |
+| ------------------------------------------------------ | --------------------------------------------------------------- |
+| Explore expired credentials and filter indexed records | [Credential explorer](docs/screenshots/credential-explorer.png) |
+| Inspect a credential and its verification checks       | [Verification](docs/screenshots/verification.png)               |
+| Review the resolver’s issuance rules                   | [Resolver policy](docs/screenshots/resolver-policy.png)         |
 
-### Prerequisites
+These views use local development accounts and attestations. [The integration guide](docs/integration-guide.md) also shows how to verify a credential from the CLI and SDK.
 
-List anything the user needs to have installed before they can use this project.
+## Get started
 
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/username/repo-name.git
-cd repo-name
-
-# Install dependencies
-# add your install command here
-```
-
-### Usage
+Install Node.js 22, pnpm 12.3.4 and [Foundry 1.11.0](https://github.com/foundry-rs/foundry/releases/tag/v1.11.0). Then run
 
 ```bash
-# Add your run command here
+pnpm install
+pnpm dev
 ```
 
-## Contributing
+Without deployment configuration the dashboard opens a labeled, read-only fixture workspace. The default port is 3000. Use `pnpm dev --port 3001` if it is occupied.
 
-We'd love to accept your patches and contributions to this project. There are just a few guidelines you need to follow.
+For a real local chain, run `pnpm chain:start` in one terminal and the following in another
 
-### [Code of Conduct](./CODE_OF_CONDUCT.md)
+```bash
+pnpm contracts:build
+pnpm chain:seed
+pnpm dev:local
+```
 
-This project follows the [Contributor Covenant](https://www.contributor-covenant.org/) as its Code of Conduct, and we expect all project participants to adhere to it. Kindly read the [full guide](./CODE_OF_CONDUCT.md) to understand what actions will not be tolerated.
+The seed script deploys the upstream EAS and SchemaRegistry contracts with Solidity 0.8.29, deploys the resolver with 0.8.39, registers and binds the schema, authorizes eight issuers, and creates 150 real attestations. It writes the local manifest and `apps/web/.env.local`. Start with a fresh Anvil instance for deterministic accounts and addresses. Re-seeding an existing chain creates additional deployments. Anvil must expose at least ten unlocked local accounts. Never use development accounts on a public network.
 
-### [Contributing Guide](./CONTRIBUTING.md)
+## Components
 
-Read our [contributing guide](./CONTRIBUTING.md) to learn about our development process, how to propose bug fixes and improvements, and how to build and test your changes to the project.
+- `contracts/src` contains the immutable resolver and access control.
+- `contracts/test` exercises real EAS contracts with Foundry.
+- `packages/credential-sdk` provides typed encoding and read/write helpers.
+- `packages/contract-abis` contains the ABI generated from Forge artifacts.
+- `apps/web` provides the responsive operations console.
+- `scripts` contains local seeding, deployment and verification tools.
+- `deployments` records network configuration and actual local deployment results.
 
-### Issues
+```mermaid
+flowchart LR
+  I[Issuer wallet] --> E[EAS attest or revoke]
+  E --> R[CredentialResolver]
+  R -->|policy check| E
+  V[Verifier] --> R
+  R -->|read attestation| E
+```
 
-Feel free to submit issues and enhancement requests. Use the template provided when creating an issue to ensure your request is clear and actionable.
+## Checks
 
-See the open issues for a complete list of proposed features (and known issues).
+```bash
+pnpm contracts:test
+pnpm contracts:gas
+pnpm abis:generate
+pnpm test
+pnpm typecheck
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+pnpm deploy:verify
+```
+
+Set `BASE_SEPOLIA_RPC` and `OP_SEPOLIA_RPC` to run the optional fork tests. Set `TEST_LIVE=1` for browser verification of seeded local credentials.
+
+The browser tests expect a running production or development server at `TEST_URL`, defaulting to `http://127.0.0.1:3001`. Set `CHROME_PATH` to use an installed Chrome executable. The deployment verification command makes read-only public testnet RPC calls.
+
+## Networks and deployment
+
+Base Sepolia and Optimism Sepolia have official EAS and SchemaRegistry predeploy addresses listed in `deployments`. These files describe protocol addresses only. No public Credence resolver has been deployed by this project. See [deployment instructions](docs/deployment.md).
+
+## Integration
+
+```ts
+import { credentialClient, encodeCredential } from "@credence/credential-sdk";
+import { keccak256, toBytes, zeroHash } from "viem";
+
+const data = encodeCredential(
+  keccak256(toBytes("Developer certification")),
+  keccak256(toBytes("issuer-local-id")),
+  zeroHash,
+);
+const credentials = credentialClient(publicClient, manifest, walletClient);
+const uid = await credentials.issue(recipient, expirationUnixSeconds, data);
+const result = await credentials.verify(uid);
+```
+
+A verifier needs only a public client. The returned status is evaluated at the queried block. See [integration](docs/integration-guide.md) and [schema](docs/credential-schema.md).
+
+## Security and limitations
+
+EAS is authoritative. Removing an issuer prevents future issuance and preserves existing credentials. Only the original attester can revoke through the normal EAS authorization path. Loss of that key can make revocation impossible. Use a multisignature administrator and independent RPC providers for production deployments. The resolver has not undergone a professional security audit.
+
+The dashboard starts with a window of up to 5,001 blocks, labels partial coverage, and incrementally caches events in IndexedDB with overlapping rescans. It reads current records for observed UIDs. Initial historical coverage can remain partial. Public verification remains available by UID with a configured deployment. Fixture data is synthetic and read-only. The console supports a list of configured deployments through `NEXT_PUBLIC_DEPLOYMENTS`. Fork tests use the pinned blocks in `contracts/test/Fork.t.sol` and require RPC access. Browser tests cover read-only lifecycle verification and navigation; wallet-driven transactions require a connected wallet and a configured deployment.
+
+Read the [threat model](docs/threat-model.md) and [security guidance](docs/security.md) before deployment.
 
 ## License & Custom Work
 
@@ -61,4 +114,4 @@ See the open issues for a complete list of proposed features (and known issues).
 
 **Author:** Rana Jahanzaib
 
-**Need this built for your stack?** Email me what you're working on: work@withrana.com
+**Need this built for your stack?** Email me what you’re working on: work@withrana.com

@@ -1,0 +1,17 @@
+Credence gas measurements
+Foundry 1.11.0, resolver Solidity 0.8.39, EAS Solidity 0.8.29
+
+Measured with:
+  cd contracts
+  forge test --gas-report --match-contract '^LifecycleTest$'
+
+Operation                         Gas
+Resolver deployment               2171593
+Resolver grantRole                 51424
+EAS attest (median)               244399
+EAS revoke (median)                63970
+EAS multiAttest (median)          442562
+EAS multiRevoke                   112056
+
+Values reflect the local test suite. Actual transaction costs depend on
+calldata, state, network fees and compiler settings.
