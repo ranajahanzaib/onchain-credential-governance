@@ -1,33 +1,64 @@
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
+name: Checks
+on: [push, pull_request]
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
-
-      # Uncomment and adjust the steps below to match your project's setup
-
-      # - name: Install dependencies
-      #   run: npm ci
-
-      # - name: Lint
-      #   run: npm run lint
-
-      # - name: Run tests
-      #   run: npm test
-
-      # - name: Build
-      #   run: npm run build
+          node-version: 22
+      - run: npm install -g pnpm@12.3.4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - run: python3 scripts/check-secrets.py
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level high
+      - run: cd contracts && forge fmt --check
+      - run: pnpm contracts:build && pnpm contracts:test
+      - run: pnpm abis:generate && git diff --exit-code packages/contract-abis
+      - run: cd contracts && forge snapshot --check --match-contract '^LifecycleTest$' --no-match-test '^testFuzz'
+      - run: pnpm lint && pnpm test && pnpm typecheck
+      - run: pnpm exec tsc -p packages/credential-sdk
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: |
+          pnpm --filter web exec next start --port 3001 > /tmp/credence-web.log 2>&1 &
+          for i in {1..120}; do curl -fsS http://127.0.0.1:3001 > /dev/null && break; sleep 1; done
+          pnpm test:e2e
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - run: npm install -g pnpm@12.3.4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm contracts:build
+      - run: pip install slither-analyzer==0.11.6
+      - run: pnpm contracts:slither
+  fork-tests:
+    runs-on: ubuntu-latest
+    env:
+      BASE_SEPOLIA_RPC: ${{ secrets.BASE_SEPOLIA_RPC }}
+      OP_SEPOLIA_RPC: ${{ secrets.OP_SEPOLIA_RPC }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.11.0
+      - run: npm install -g pnpm@12.3.4
+      - run: pnpm install --frozen-lockfile
+      - if: env.BASE_SEPOLIA_RPC != '' || env.OP_SEPOLIA_RPC != ''
+        run: pnpm contracts:test:fork
