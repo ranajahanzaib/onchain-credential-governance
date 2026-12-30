@@ -1,4 +1,4 @@
-Credence static analysis
+CredentialMesh static analysis
 Slither 0.11.6, Solidity 0.8.39
 
 The resolver analysis reported two block-timestamp findings in onAttest

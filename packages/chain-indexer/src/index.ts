@@ -10,6 +10,7 @@ const memory = new Map<string, Checkpoint>();
 function database(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === "undefined") return Promise.resolve(null);
   return new Promise((resolve) => {
+    // Keep the legacy database name so cached indexes survive the product rename.
     const r = indexedDB.open("credence-index", 1);
     r.onupgradeneeded = () => r.result.createObjectStore("checkpoints");
     r.onsuccess = () => resolve(r.result);

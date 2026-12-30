@@ -1,10 +1,10 @@
-# Credence
+# CredentialMesh
 
-Credence is an EAS-native credential lifecycle resolver and dashboard. Issuers create revocable, expiring attestations directly through EAS. The resolver enforces issuance policy and reads EAS records for verification.
+CredentialMesh is an EAS-native credential lifecycle resolver and dashboard. Issuers create revocable, expiring attestations directly through EAS. The resolver enforces issuance policy and reads EAS records for verification.
 
 ![Credential overview](docs/screenshots/overview.png)
 
-The overview shows a local Anvil deployment populated with 150 attestations.
+The screenshots show the dashboard’s synthetic, read-only fixture workspace.
 
 ## Showcase
 
@@ -76,12 +76,12 @@ The browser tests expect a running production or development server at `TEST_URL
 
 ## Networks and deployment
 
-Base Sepolia and Optimism Sepolia have official EAS and SchemaRegistry predeploy addresses listed in `deployments`. These files describe protocol addresses only. No public Credence resolver has been deployed by this project. See [deployment instructions](docs/deployment.md).
+Base Sepolia and Optimism Sepolia have official EAS and SchemaRegistry predeploy addresses listed in `deployments`. These files describe protocol addresses only. No public CredentialMesh resolver has been deployed by this project. See [deployment instructions](docs/deployment.md).
 
 ## Integration
 
 ```ts
-import { credentialClient, encodeCredential } from "@credence/credential-sdk";
+import { credentialClient, encodeCredential } from "@credentialmesh/sdk";
 import { keccak256, toBytes, zeroHash } from "viem";
 
 const data = encodeCredential(

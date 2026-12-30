@@ -840,7 +840,7 @@ export function Console() {
             <ShieldCheck size={25} />
           </div>
           <div className="brandtext">
-            Credence<small>Credential infrastructure</small>
+            CredentialMesh<small>Credential infrastructure</small>
           </div>
           <button className="icon mobileclose" onClick={() => setMobile(false)}>
             <X size={18} />
@@ -864,7 +864,7 @@ export function Console() {
             <Network size={17} />
           </div>
           <div>
-            <b>Credence workspace</b>
+            <b>CredentialMesh workspace</b>
             <small>Protocol console</small>
           </div>
         </div>

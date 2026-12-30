@@ -1,5 +1,5 @@
 {
-  "name": "@credence/credential-sdk",
+  "name": "@credentialmesh/sdk",
   "version": "0.1.0",
   "private": true,
   "type": "module",

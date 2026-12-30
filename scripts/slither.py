@@ -16,7 +16,7 @@ if not Path(solc).is_file():
 version = subprocess.check_output([solc, "--version"], text=True)
 if "0.8.39" not in version:
     raise SystemExit("Solidity 0.8.39 is required")
-with tempfile.TemporaryDirectory(prefix="credence-slither-") as directory:
+with tempfile.TemporaryDirectory(prefix="credentialmesh-slither-") as directory:
     work = Path(directory)
     (work / "src").mkdir()
     (work / "lib/eas").mkdir(parents=True)

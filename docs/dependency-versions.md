@@ -15,7 +15,7 @@ Sources
 - https://github.com/foundry-rs/forge-std/releases/tag/v1.18.0
 - https://docs.attest.org/docs/quick--start/contracts
 
-Both testnets returned EAS version 1.4.1-beta.3 and registry version 1.3.1-beta.2 during read-only verification. These observations do not assert deployment of Credence.
+Both testnets returned EAS version 1.4.1-beta.3 and registry version 1.3.1-beta.2 during read-only verification. These observations do not assert deployment of CredentialMesh.
 
 The frontend uses wagmi for injected connections, TanStack Query for block-pinned verification, TanStack Table for sorting, Recharts for activity, React Hook Form and Zod for issuance, Radix for dialogs, Tailwind and shadcn-style local components for controls, and Motion for reduced-motion-aware transitions. Exact versions are recorded in the workspace manifests and lockfile. TanStack Table 9.3.1 uses the explicit feature configuration and useTable API.
 
