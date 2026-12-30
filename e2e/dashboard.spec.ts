@@ -32,14 +32,14 @@ test("overview and responsive navigation", async ({ page }, testInfo) => {
     .click();
   await expect(
     page.getByRole("columnheader", { name: "Credential" }),
-  ).toHaveAttribute("aria-sort", "descending");
+  ).toHaveAttribute("aria-sort", "ascending");
   await page
     .getByRole("columnheader", { name: "Credential" })
     .getByRole("button")
     .click();
   await expect(
     page.getByRole("columnheader", { name: "Credential" }),
-  ).toHaveAttribute("aria-sort", "ascending");
+  ).toHaveAttribute("aria-sort", "descending");
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByRole("button", { name: "Toggle navigation" }).click();
   await page.getByRole("button", { name: "Verify", exact: true }).click();
