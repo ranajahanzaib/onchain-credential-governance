@@ -6,6 +6,7 @@
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
     "typecheck": "pnpm --filter web typecheck",
+    "packages:build": "pnpm --filter @credentialmesh/sdk build && pnpm --filter @credentialmesh/chain-indexer build",
     "test": "vitest run",
     "lint": "eslint apps/web packages/credential-sdk/src packages/chain-indexer/src",
     "contracts:build": "cd contracts && forge build",

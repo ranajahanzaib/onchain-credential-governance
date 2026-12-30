@@ -1,6 +1,9 @@
-import { SchemaEncoder } from "@ethereum-attestation-service/eas-sdk";
+import { createRequire } from "node:module";
 import { type Hex, zeroHash } from "viem";
-import { SCHEMA } from "./index";
+import { SCHEMA } from "./index.js";
+const require = createRequire(import.meta.url);
+const { SchemaEncoder } =
+  require("@ethereum-attestation-service/eas-sdk") as typeof import("@ethereum-attestation-service/eas-sdk");
 /** EAS SDK adapter for integrations using SchemaEncoder. */
 export function encodeWithEasSdk(
   kind: Hex,

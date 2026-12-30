@@ -20,7 +20,7 @@ jobs:
       - run: pnpm abis:generate && git diff --exit-code packages/contract-abis
       - run: cd contracts && forge snapshot --check --match-contract '^LifecycleTest$' --no-match-test '^testFuzz'
       - run: pnpm lint && pnpm test && pnpm typecheck
-      - run: pnpm exec tsc -p packages/credential-sdk
+      - run: pnpm packages:build
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: |

@@ -1,0 +1,32 @@
+{
+  "name": "@credentialmesh/contract-abis",
+  "version": "0.1.0",
+  "description": "CredentialMesh resolver ABI artifacts",
+  "keywords": [
+    "ethereum",
+    "eas",
+    "solidity",
+    "abi",
+    "credentials"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ranajahanzaib/onchain-credential-governance.git",
+    "directory": "packages/contract-abis"
+  },
+  "files": [
+    "src/resolver.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./resolver.json": "./src/resolver.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

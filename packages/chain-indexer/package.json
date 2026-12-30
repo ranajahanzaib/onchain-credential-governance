@@ -1,7 +1,43 @@
 {
   "name": "@credentialmesh/chain-indexer",
   "version": "0.1.0",
-  "private": true,
+  "description": "Incremental EAS event indexing with browser persistence",
+  "keywords": [
+    "ethereum",
+    "eas",
+    "indexer",
+    "attestations",
+    "events"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ranajahanzaib/onchain-credential-governance.git",
+    "directory": "packages/chain-indexer"
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  },
   "type": "module",
-  "exports": "./src/index.ts"
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

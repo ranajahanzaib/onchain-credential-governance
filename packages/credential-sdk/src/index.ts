@@ -1,3 +1,4 @@
+import resolver from "@credentialmesh/contract-abis/resolver.json" with { type: "json" };
 import {
   decodeAbiParameters,
   encodeAbiParameters,
@@ -12,7 +13,6 @@ import {
   type PublicClient,
   type WalletClient,
 } from "viem";
-import resolver from "../../contract-abis/src/resolver.json" with { type: "json" };
 export const SCHEMA =
   "bytes32 credentialType, bytes32 credentialId, bytes32 metadataHash";
 export const Status = [
@@ -30,7 +30,7 @@ export const easAbi = parseAbi([
   "function getAttestation(bytes32 uid) view returns ((bytes32 uid,bytes32 schema,uint64 time,uint64 expirationTime,uint64 revocationTime,bytes32 refUID,address recipient,address attester,bool revocable,bytes data))",
   "event Attested(address indexed recipient,address indexed attester,bytes32 uid,bytes32 indexed schemaUID)",
 ]);
-export { resolver as resolverAbi };
+export const resolverAbi: Abi = resolver as Abi;
 export type Manifest = {
   chainId: number;
   eas: Address;

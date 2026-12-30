@@ -1,14 +1,59 @@
 {
   "name": "@credentialmesh/sdk",
   "version": "0.1.0",
-  "private": true,
+  "description": "TypeScript client and credential encoding tools for CredentialMesh and EAS",
+  "keywords": [
+    "ethereum",
+    "eas",
+    "credentials",
+    "attestations",
+    "viem"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ranajahanzaib/onchain-credential-governance.git",
+    "directory": "packages/credential-sdk"
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  },
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
-    ".": "./src/index.ts",
-    "./eas": "./src/eas.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./eas": {
+      "types": "./dist/eas.d.ts",
+      "import": "./dist/eas.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
-    "viem": "2.58.14",
-    "@ethereum-attestation-service/eas-sdk": "2.10.0"
+    "@credentialmesh/contract-abis": "workspace:^",
+    "viem": "2.58.14"
+  },
+  "peerDependencies": {
+    "@ethereum-attestation-service/eas-sdk": ">=2.10.0 <3"
+  },
+  "peerDependenciesMeta": {
+    "@ethereum-attestation-service/eas-sdk": {
+      "optional": true
+    }
   }
 }

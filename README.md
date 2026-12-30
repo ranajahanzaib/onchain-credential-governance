@@ -41,8 +41,9 @@ The seed script deploys the upstream EAS and SchemaRegistry contracts with Solid
 
 - `contracts/src` contains the immutable resolver and access control.
 - `contracts/test` exercises real EAS contracts with Foundry.
-- `packages/credential-sdk` provides typed encoding and read/write helpers.
-- `packages/contract-abis` contains the ABI generated from Forge artifacts.
+- `@credentialmesh/sdk` provides typed encoding and read/write helpers.
+- `@credentialmesh/chain-indexer` provides incremental event indexing and caching.
+- `@credentialmesh/contract-abis` contains the generated resolver ABI used by the SDK.
 - `apps/web` provides the responsive operations console.
 - `scripts` contains local seeding, deployment and verification tools.
 - `deployments` records network configuration and actual local deployment results.

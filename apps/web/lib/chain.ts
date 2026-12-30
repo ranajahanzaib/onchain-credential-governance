@@ -1,3 +1,4 @@
+import resolverArtifact from "@credentialmesh/contract-abis/resolver.json";
 import {
   createPublicClient,
   decodeAbiParameters,
@@ -9,7 +10,6 @@ import {
   type Hex,
 } from "viem";
 import { baseSepolia, foundry, optimismSepolia } from "viem/chains";
-import resolverArtifact from "../../../packages/contract-abis/src/resolver.json";
 export const resolverAbi = resolverArtifact as unknown as import("viem").Abi;
 export const schema =
   "bytes32 credentialType, bytes32 credentialId, bytes32 metadataHash";
